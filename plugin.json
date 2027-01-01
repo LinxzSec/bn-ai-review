@@ -1,0 +1,13 @@
+{
+  "pluginmetadataversion": 2,
+  "name": "Binary Ninja AI Review",
+  "author": "Binary Ninja AI Review contributors",
+  "type": ["ui"],
+  "api": ["python3"],
+  "description": "Review built-in MCP changes before applying them, with inline decompiler controls and a native sidebar.",
+  "longdescription": "Stage built-in MCP mutations for human review before they touch the database. Pending changes stay in memory; Accept applies them with conflict checks and undo support. Connect agents to the review proxy on localhost—direct built-in MCP connections bypass review. Unsupported mutations are blocked.",
+  "license": {"name": "MIT", "text": "See LICENSE."},
+  "platforms": ["Darwin", "Windows", "Linux"],
+  "version": "0.2.6",
+  "minimumbinaryninjaversion": 10601
+}

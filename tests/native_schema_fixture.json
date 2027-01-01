@@ -1,0 +1,205 @@
+[
+  {
+    "name": "bn_binary_view_get_active",
+    "description": "Return the active analyzed Binary Ninja binary view, if any.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "binaryView": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "warnings": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "binaryView",
+        "warnings"
+      ]
+    }
+  },
+  {
+    "name": "bn_binary_view_info",
+    "description": "Return metadata for the active analyzed Binary Ninja binary view.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "binaryView": {
+          "type": "object"
+        },
+        "warnings": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "binaryView",
+        "warnings"
+      ]
+    }
+  },
+  {
+    "name": "bn_binary_view_list",
+    "description": "List created binary views and valid uncreated binary view candidates for open file and database items.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based item offset for pagination. Defaults to 0."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Maximum items to return. Defaults to 100 and is capped at 1000."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "bn_binary_view_set_active",
+    "description": "Activate a binary view by handle, creating the view first if it is available but not yet created.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "binaryView": {
+          "type": "string",
+          "description": "Handle of a binary view returned by bn_binary_view_list or bn_open_item_open."
+        }
+      },
+      "required": [
+        "binaryView"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "binaryView": {
+          "type": "object"
+        },
+        "openItem": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "changed": {
+          "type": "boolean"
+        },
+        "mutation": {
+          "type": "object"
+        },
+        "warnings": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "binaryView",
+        "changed",
+        "mutation",
+        "warnings"
+      ]
+    }
+  },
+  {
+    "name": "bn_binary_view_triage",
+    "description": "Return a compact read-only summary of the active binary view.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object"
+    }
+  },
+  {
+    "name": "bn_function_list",
+    "description": "List functions in the active binary view.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based item offset for pagination. Defaults to 0."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Maximum items to return. Defaults to 100 and is capped at 1000."
+        },
+        "address": {
+          "type": "string",
+          "description": "Active binary view address expression to match exactly. Accepts hex like 0x401000, symbols, and Binary Ninja expressions."
+        },
+        "start": {
+          "type": "string",
+          "description": "Start address expression for a range in the active binary view. Accepts hex like 0x401000, symbols, and Binary Ninja expressions."
+        },
+        "end": {
+          "type": "string",
+          "description": "Exclusive end address expression for a range. Requires address or start and cannot be combined with length."
+        },
+        "length": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Range length in bytes. Accepts an integer directly or a Binary Ninja expression string and cannot be combined with end."
+        },
+        "query": {
+          "type": "string",
+          "description": "Case-insensitive substring filter, not a regular expression."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "bn_variable_list",
+    "description": "List variables for one active binary view function.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "function": {
+          "type": "string",
+          "description": "Function start address expression resolving to exactly one analyzed function. Accepts hex like 0x401000, symbols, and Binary Ninja expressions."
+        },
+        "arch": {
+          "type": "string",
+          "description": "Optional architecture name used to disambiguate functions that share the same start address."
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-based item offset for pagination. Defaults to 0."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Maximum items to return. Defaults to 100 and is capped at 1000."
+        }
+      },
+      "required": [
+        "function"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
